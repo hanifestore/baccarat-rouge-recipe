@@ -27,6 +27,21 @@ WEAR: 2 sprays, wrists + neck, never rub. Patch-test 24 h. Store cool and dark; 
 Day 7 it smells like sugar water; day 28 the saffron turns amber - that is the settle test.
 `;
 
+// Gate (bounty rules): /output/entry.txt must be UTF-8 text of 1–1000
+// characters, and all nine public notes must be named in the recipe.
+if (RECIPE.length < 1 || RECIPE.length > 1000) {
+  throw new Error(`recipe length ${RECIPE.length} outside gate 1-1000`);
+}
+const NOTES = [
+  "saffron", "jasmine", "amberwood", "ambergris", "fir balsam",
+  "cedarwood", "sugar cane", "ambroxan", "oakmoss",
+];
+for (const note of NOTES) {
+  if (!RECIPE.toLowerCase().includes(note)) {
+    throw new Error(`recipe is missing public note: ${note}`);
+  }
+}
+
 // The grader runs the program in a sandbox where /output exists.
 // OUTPUT_DIR is only a local-test override; it defaults to /output.
 const outDir = process.env.OUTPUT_DIR ?? "/output";
